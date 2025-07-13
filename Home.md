@@ -11,4 +11,4 @@
 - [[fetchじゃなくてrequest.jsを使おう]]
 - [[newspaper廃止]]
 - [[QueryObject]]
-- [[Interactorパターン(and Organizer)]]
+- [[InteractorパターンとOrganizerパターン]]
