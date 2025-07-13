@@ -10,3 +10,4 @@
 - [[非Vue/React化]]
 - [[fetchじゃなくてrequest.jsを使おう]]
 - [[newspaper廃止]]
+- [[QueryObject]]
