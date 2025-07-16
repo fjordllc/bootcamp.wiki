@@ -36,7 +36,7 @@ Interactorは以下の特徴を持ちます：
 ```ruby
 # ✅ Interactorが適している例
 # 複数のモデル操作、データ整合性、エラーハンドリングが必要
-class TransferLearningProgressInteractor
+class TransferLearningProgress
   include Interactor
   
   def call
@@ -63,7 +63,7 @@ end
 ```ruby
 # ❌ Interactorにする必要がない例
 # シンプルすぎるため通常のメソッドで十分
-class ActivateUserInteractor
+class ActivateUser
   include Interactor
   
   def call
@@ -145,8 +145,6 @@ class YourInteractor
   end
 end
 ```
-
-**注意**: クラス名には必ず`Interactor`サフィックスを付けてください（例：`CreateUserInteractor`、`ProcessOrderInteractor`）
 
 ### 使用方法
 ```ruby
@@ -261,7 +259,7 @@ end
 
 ### 例2: ユーザー登録処理
 ```ruby
-class RegisterUserInteractor
+class RegisterUser
   include Interactor
 
   def call
@@ -344,11 +342,11 @@ class ProcessOrderOrganizer
   include Interactor::Organizer
 
   # 実行順序を定義
-  organize ValidateOrderInteractor,
-           CalculateShippingInteractor,
-           ChargePaymentInteractor,
-           CreateOrderInteractor,
-           SendConfirmationEmailInteractor
+  organize ValidateOrder,
+           CalculateShipping,
+           ChargePayment,
+           CreateOrder,
+           SendConfirmationEmail
 end
 
 # 使用方法
@@ -369,7 +367,7 @@ end
 
 **ロールバック機能の例：**
 ```ruby
-class ChargePaymentInteractor
+class ChargePayment
   include Interactor
 
   def call
@@ -381,7 +379,7 @@ class ChargePaymentInteractor
   end
 end
 
-class CreateOrderInteractor
+class CreateOrder
   include Interactor
 
   def call
@@ -399,7 +397,7 @@ end
 Organizerでは対応できない複雑な制御フロー（条件分岐、ループ処理、部分的な失敗の許容など）が必要な場合は、単一のInteractorの中で複数の処理を組み合わせることもできます：
 
 ```ruby
-class CopyOptionalDataInteractor
+class CopyOptionalData
   include Interactor
 
   def call
@@ -422,21 +420,21 @@ class CopyOptionalDataInteractor
   private
 
   def copy_profile
-    CopyProfileInteractor.call(context.to_h)
+    CopyProfile.call(context.to_h)
   rescue StandardError => e
     Rails.logger.warn "Profile copy failed: #{e.message}"
     OpenStruct.new(success?: false)
   end
 
   def copy_preferences
-    CopyPreferencesInteractor.call(context.to_h)
+    CopyPreferences.call(context.to_h)
   rescue StandardError => e
     Rails.logger.warn "Preferences copy failed: #{e.message}"
     OpenStruct.new(success?: false)
   end
 
   def copy_history
-    CopyHistoryInteractor.call(context.to_h)
+    CopyHistory.call(context.to_h)
   rescue StandardError => e
     Rails.logger.warn "History copy failed: #{e.message}"
     OpenStruct.new(success?: false)
@@ -449,23 +447,23 @@ end
 1. **適切な粒度でInteractorを分割する**
    ```ruby
    # ✅ 良い例：適切な粒度
-   organize ValidateInputInteractor,
-            FindUserInteractor,
-            UpdateProfileInteractor,
-            SendNotificationInteractor
+   organize ValidateInput,
+            FindUser,
+            UpdateProfile,
+            SendNotification
 
    # ❌ 悪い例：粒度が細かすぎる
-   organize ValidateEmailInteractor,
-            ValidatePasswordInteractor,
-            ValidateNameInteractor,
-            CheckEmailExistsInteractor,
-            UpdateUserEmailInteractor,
-            UpdateUserPasswordInteractor
+   organize ValidateEmail,
+            ValidatePassword,
+            ValidateName,
+            CheckEmailExists,
+            UpdateUserEmail,
+            UpdateUserPassword
    ```
 
 2. **contextの依存関係を明確にする**
    ```ruby
-   class ValidateOrderInteractor
+   class ValidateOrder
      include Interactor
 
      def call
@@ -479,7 +477,7 @@ end
 
 3. **失敗時の処理を適切に設計する**
    ```ruby
-   class ProcessPaymentInteractor
+   class ProcessPayment
      include Interactor
 
      def call
@@ -642,30 +640,7 @@ end
 
 ## ベストプラクティス
 
-### 1. **適切な命名**
-```ruby
-# ✅ 良い例：動詞で始まり、Interactorサフィックスを付ける
-class CreateUserAccountInteractor
-class ProcessPaymentInteractor
-class SendNotificationInteractor
-
-# Organizerの場合はOrganizerサフィックスを付ける
-class ProcessOrderOrganizer
-class RegisterUserOrganizer
-
-# ❌ 悪い例：名詞や曖昧な名前、サフィックスなし
-class User
-class PaymentHandler
-class Processor
-class CreateUserAccount  # サフィックスがない
-```
-
-**命名規則：**
-- **Interactor**: クラス名の末尾に`Interactor`を付ける
-- **Organizer**: クラス名の末尾に`Organizer`を付ける
-- 動詞で始まり、何をするかが明確になるように命名する
-
-### 2. **早期リターンによる可読性向上**
+### 1. **早期リターンによる可読性向上**
 ```ruby
 class ExampleInteractor
   include Interactor
@@ -736,14 +711,14 @@ end
 app/
   interactors/
     ├── users/
-    │   ├── create_user_account_interactor.rb
-    │   ├── update_user_profile_interactor.rb
-    │   └── deactivate_user_interactor.rb
+    │   ├── create_user_account.rb
+    │   ├── update_user_profile.rb
+    │   └── deactivate_user.rb
     ├── orders/
     │   ├── process_order_organizer.rb
     │   ├── cancel_order_interactor.rb
     │   └── refund_order_interactor.rb
-    └── copy_practice_progress_interactor.rb
+    └── copy_practice_progress.rb
 ```
 
 ## よくある質問
@@ -784,7 +759,3 @@ A: 以下を推奨します：
 - **適切な例外処理**: 予想される例外を適切にキャッチ
 - **ログ出力**: 予期しないエラーはログに記録
 - **ユーザーフレンドリーなメッセージ**: エンドユーザーに適切なエラーメッセージを提供
-
----
-
-このガイドを参考に、適切な場面でInteractorパターンを活用し、保守性とテストしやすさを重視したビジネスロジックを実装してください。
