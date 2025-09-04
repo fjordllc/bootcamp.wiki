@@ -12,3 +12,4 @@
 - [[newspaper廃止]]
 - [[QueryObject]]
 - [[InteractorパターンとOrganizerパターン]]
+- [[ステージングでユーザーを登録する方法]]
