@@ -50,6 +50,7 @@
 - [x] ActionCompletedButton.jsx
 - [x] UnconfirmedLink.jsx
 - [ ] Pagination.jsx
+    - 各ページを個別にkaminariに移行するので、独立したIssueは不要
 - [x] PracticeFilterDropdown.jsx
 
 ## ローディング関連
