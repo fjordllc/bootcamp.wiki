@@ -1,5 +1,5 @@
 ## 通知機能
-[ ] NotificationsBell/NotificationsBell.jsx
+- [ ] NotificationsBell/NotificationsBell.jsx
 [ ] NotificationsBell/BellButton.jsx
 [ ] NotificationsBell/Header.jsx
 [ ] NotificationsBell/Footer.jsx
