@@ -49,7 +49,7 @@
 ## UI部品
 - [x] ActionCompletedButton.jsx
 - [x] UnconfirmedLink.jsx
-- [ ] Pagination.jsx
+- [x] Pagination.jsx
     - 各ページを個別にkaminariに移行するので、独立したIssueは不要
 - [x] PracticeFilterDropdown.jsx
 
