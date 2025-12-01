@@ -13,6 +13,7 @@
 - [[newspaper廃止]]
 - [[QueryObject]]
 - [[InteractorパターンとOrganizerパターン]]
+- [[feature flagの設定方法]]
 
 ## ステージングでの確認について
 
