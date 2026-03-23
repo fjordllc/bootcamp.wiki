@@ -15,6 +15,7 @@
 - [[InteractorパターンとOrganizerパターン]]
 - [[feature flagの設定方法]]
 - [[AI関連の実装]]
+- [[pg_bigmによるキーワード検索の高速化]]
 
 ## ステージングでの確認について
 
