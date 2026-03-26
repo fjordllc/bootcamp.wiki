@@ -499,7 +499,7 @@ end
 ### Phase 1a（Hotwire化完了前に着手可能）
 
 1. **マイグレーション + モデル** — textbooks / chapters / sections / reading_progresses / term_explanations
-2. **管理画面（簡易）** — 教科書・章・セクションのCRUD（admin namespace）
+2. **管理画面（簡易）** — 教科書・章・セクションのCRUD（mentor namespace）
 3. **セクション読書画面** — Markdown全幅表示 + 読了追跡（Stimulus + Intersection Observer）
 4. **教科書トップ画面** — 章一覧 + 進捗表示
 5. **ピヨルド常駐UI** — 右下に表示 + 吹き出し（Stimulus）
