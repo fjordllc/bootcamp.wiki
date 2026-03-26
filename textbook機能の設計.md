@@ -275,7 +275,7 @@ app/controllers/
 | セクション完了時 | 吹き出しで褒める |
 | 久しぶりの訪問 | 「おかえり！前回の続きからいける？」 |
 | しばらく止まってる | 「ここ難しいよね。やさしく説明する？」 |
-| 単語クリック時 | 吹き出しで単語を説明 |
+| 単語クリック時 | （ピヨルド経由ではなくtooltipで表示） |
 | クリック時 | チャットが開き、セクションについて質問できる |
 | テキスト選択時 | 「ピヨルドに聞く」ボタン → 選択箇所について質問 |
 
@@ -285,7 +285,7 @@ app/controllers/
 |------|------|
 | Markdown→HTML | Redcarpet（既存利用）or CommonMarker |
 | 読了追跡 | Stimulus controller + Intersection Observer → API PATCH |
-| 単語クリック | Stimulus controller → API GET → popover表示 |
+| 単語クリック | Stimulus controller → API GET → tooltip表示 |
 | ピヨルド常駐・吹き出し | Stimulus controller |
 | ピヨルドAIチャット | ruby_llm ai chat generator + Turbo Streams（Hotwire化後） |
 | テキスト選択→質問 | Stimulus controller + Turbo Streams（Hotwire化後） |
