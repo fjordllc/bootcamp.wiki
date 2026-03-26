@@ -6,9 +6,9 @@
 |------|------|
 | フレームワーク | Rails 8.1.1 / Ruby 3.4.3 |
 | DB | PostgreSQL（pgvector 有効） |
-| フロントエンド | React + Stimulus / Slim テンプレート |
+| フロントエンド | Hotwire（Turbo + Stimulus）/ Slim テンプレート ※React廃止予定 |
 | CSS | Tailwind CSS 4.0 |
-| AI | OpenAI (gpt-4) via `ruby-openai` / RubyLLM（embedding） |
+| AI | OpenAI (gpt-4) via `ruby-openai` / RubyLLM（embedding, ai chat generator） |
 | ジョブ | Solid Queue |
 | 既存の教材モデル | `Practice` → `Page`（Markdown本文） |
 | 既存の進捗モデル | `Learning`（user × practice の状態管理） |
@@ -239,31 +239,45 @@ app/controllers/
 ### セクション読書画面のレイアウト
 
 ```
-┌──────────────────────────────────────────────────┐
-│  Chapter 3: メソッドと引数                        │
-│  Section 3.1: メソッドとは何か                     │
-├────────────────────────┬─────────────────────────┤
-│                        │                         │
-│  [Markdown本文]        │  [AIサイドカラム]         │
-│                        │                         │
-│  メソッドとは、処理を    │  💬 このセクションに     │
-│  まとめて名前をつけた    │     ついて質問する       │
-│  ものです...            │                         │
-│                        │  ┌───────────────────┐  │
-│  ```ruby               │  │ メソッドを使うと    │  │
-│  def greet(name)       │  │ なぜコードが読み    │  │
-│    ...                 │  │ やすくなるの？      │  │
-│  end                   │  └───────────────────┘  │
-│  ```                   │                         │
-│                        │  [AI回答がここに表示]    │
-│  クリック可能な用語に    │                         │
-│  下線がつく             │                         │
-│                        │                         │
-├────────────────────────┴─────────────────────────┤
-│  ← 前のセクション    [3/12完了]    次のセクション →  │
-│  ✅ このセクションを読み終えた                      │
-└──────────────────────────────────────────────────┘
+┌──────────────────────────────────────┐
+│  Chapter 3: メソッドと引数            │
+│  Section 3.1: メソッドとは何か        │
+├──────────────────────────────────────┤
+│                                      │
+│  [教科書の本文が全幅で表示]            │
+│                                      │
+│  メソッドとは、処理をまとめて          │
+│  名前をつけたものです...              │
+│                                      │
+│  クリック可能な用語に下線              │
+│  テキスト選択 →「ピヨルドに聞く」     │
+│                                      │
+│                    ┌──────────────┐  │
+│                    │ いい調子！    │  │
+│                    └───┬──────────┘  │
+│                       🐥             │
+├──────────────────────────────────────┤
+│  ← 前のセクション  [3/12]  次へ →    │
+└──────────────────────────────────────┘
 ```
+
+- 本文は**全幅表示**（サイドカラムなし）
+- ピヨルド（🐥）が右下に常駐。クリックでチャット、自動で吹き出し
+- モバイルでもそのまま動く
+
+### ピヨルド（伴走キャラクター）
+
+すべてのAI機能・伴走機能はピヨルド経由で提供する。
+
+| 場面 | ピヨルドの振る舞い |
+|------|-------------------|
+| 普段（読んでるとき） | 右下に静かに常駐 |
+| セクション完了時 | 吹き出しで褒める |
+| 久しぶりの訪問 | 「おかえり！前回の続きからいける？」 |
+| しばらく止まってる | 「ここ難しいよね。やさしく説明する？」 |
+| 単語クリック時 | 吹き出しで単語を説明 |
+| クリック時 | チャットが開き、セクションについて質問できる |
+| テキスト選択時 | 「ピヨルドに聞く」ボタン → 選択箇所について質問 |
 
 ### 技術構成
 
@@ -272,8 +286,10 @@ app/controllers/
 | Markdown→HTML | Redcarpet（既存利用）or CommonMarker |
 | 読了追跡 | Stimulus controller + Intersection Observer → API PATCH |
 | 単語クリック | Stimulus controller → API GET → popover表示 |
-| AIサイドカラム | React component（ストリーミング対応のため） |
-| 進捗バー | Stimulus or React |
+| ピヨルド常駐・吹き出し | Stimulus controller |
+| ピヨルドAIチャット | ruby_llm ai chat generator + Turbo Streams（Hotwire化後） |
+| テキスト選択→質問 | Stimulus controller + Turbo Streams（Hotwire化後） |
+| 進捗バー | Stimulus |
 
 ### 読了追跡の実装方針
 
@@ -290,12 +306,20 @@ app/controllers/
 3. キャッシュがあればそのまま返す。なければAI生成→保存→返す
 4. popover（Tippy.js等）で表示
 
-### AIサイドカラムの実装方針
+### ピヨルドAIチャットの実装方針（Hotwire化完了後）
 
-1. React component でチャットUI
-2. POST `/api/textbooks/questions` にセクションID + 質問文を送信
-3. サーバー側でセクション本文をコンテキストとしてLLMに渡す
-4. ストリーミングレスポンスで返す（Turbo Streams or SSE）
+1. ruby_llm の ai chat generator をベースに実装
+2. ピヨルドをクリック → Turbo Frame でチャットUIを開く
+3. POST `/api/textbooks/questions` にセクションID + 質問文を送信
+4. サーバー側でセクション本文をコンテキストとしてLLMに渡す
+5. Turbo Streams でストリーミングレスポンスを返す
+
+### テキスト選択→質問の実装方針（Hotwire化完了後）
+
+1. Stimulus controller でテキスト選択を検知
+2. 選択テキストの近くに「ピヨルドに聞く」ボタンを表示
+3. クリックでピヨルドチャットが開き、選択テキストがコンテキストとして自動挿入
+4. 以降はピヨルドAIチャットと同じフロー
 
 ---
 
@@ -344,7 +368,7 @@ class Textbook::Ai::TermExplainer
 end
 ```
 
-### サイドカラムQ&A（QuestionAnswerer）
+### ピヨルドQ&A（QuestionAnswerer）— Hotwire化完了後
 
 ```ruby
 class Textbook::Ai::QuestionAnswerer
@@ -470,15 +494,22 @@ end
 
 ---
 
-## MVP実装の優先順
+## 実装の優先順
+
+### Phase 1a（Hotwire化完了前に着手可能）
 
 1. **マイグレーション + モデル** — textbooks / chapters / sections / reading_progresses / term_explanations
 2. **管理画面（簡易）** — 教科書・章・セクションのCRUD（admin namespace）
-3. **セクション読書画面** — Markdown表示 + 読了追跡（Intersection Observer）
+3. **セクション読書画面** — Markdown全幅表示 + 読了追跡（Stimulus + Intersection Observer）
 4. **教科書トップ画面** — 章一覧 + 進捗表示
-5. **単語クリック説明** — key_terms マッチ + AI生成 + キャッシュ
-6. **AIサイドカラム** — React component + ストリーミング
-7. **伴走メッセージ** — セクション完了時の褒め + 再開時のうながし
+5. **ピヨルド常駐UI** — 右下に表示 + 吹き出し（Stimulus）
+6. **伴走メッセージ** — セクション完了時の褒め + 再開時のうながし（ルールベース）
+7. **単語クリック説明** — key_terms マッチ + AI生成 + キャッシュ（ストリーミング不要）
+
+### Phase 1b（Hotwire化完了後）
+
+8. **ピヨルドAIチャット** — ruby_llm ai chat generator + Turbo Streams
+9. **テキスト選択→質問** — 選択箇所をコンテキストにしてピヨルドに質問
 
 ---
 
