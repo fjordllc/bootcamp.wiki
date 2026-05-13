@@ -48,7 +48,7 @@ bin/rails s
 
 ### 新規作成画面で入力
 
-<img width="1552" height="987" alt="411246095-777ebc10-910c-4196-b060-3b4f220c2a59" src="https://github.com/user-attachments/assets/9c2183c3-5818-47e5-a322-323a74050e13" />
+<img width="900" alt="411246095-777ebc10-910c-4196-b060-3b4f220c2a59" src="https://github.com/user-attachments/assets/9c2183c3-5818-47e5-a322-323a74050e13" />
 
 
 | 項目           | 内容                                                                                                           |
