@@ -31,7 +31,25 @@ DOORKEEPER_APP_URL="http://localhost:3000"
 
 ## 2. OAuthアプリ作成(Bootcamp側)
 
-管理者でログインし、「OAuth2 Provider」から新規アプリを作成する。
+FBCアプリを立ち上げ、管理者でログインし、「OAuth2 Provider」から新規アプリを作成する。
+
+```bash
+# Bootcamp
+bin/rails s
+```
+
+### 管理者メニューのサイドバーからアクセス
+
+<img width="900" alt="411245973-98c45106-0b01-4059-8d3e-dbc8d5bc405e" src="https://github.com/user-attachments/assets/29624303-4ee0-49ef-b45b-4f6edd62fb27" />
+
+### 一覧画面 > アプリケーション追加ボタンを押す
+
+<img width="900" alt="411246063-62c3e225-a7ec-4cd0-a835-ae50f280774e" src="https://github.com/user-attachments/assets/03767bcd-5cff-4474-a7c3-8a7a4381474f" />
+
+### 新規作成画面で入力
+
+<img width="1552" height="987" alt="411246095-777ebc10-910c-4196-b060-3b4f220c2a59" src="https://github.com/user-attachments/assets/9c2183c3-5818-47e5-a322-323a74050e13" />
+
 
 | 項目           | 内容                                                                                                           |
 | ------------ | ------------------------------------------------------------------------------------------------------------ |
@@ -40,8 +58,8 @@ DOORKEEPER_APP_URL="http://localhost:3000"
 | Confidential | 有効                                                                                                           |
 | Scopes       | read write                                                                                                   |
 
-- クライアントとサーバーのScopesが不一致だと`invalid_scope`エラーになるため合わせておく
-- クライアント側は`config/initializers/devise.rb`を修正する
+- クライアント(doorkeeper-client)とサーバー(FBC)のScopesが不一致だと`invalid_scope`エラーになるため合わせておく
+- クライアント(doorkeeper-client)側は`config/initializers/devise.rb`を修正する
 ```rb
  config.omniauth :doorkeeper,
                   ENV["DOORKEEPER_APP_ID"],
@@ -53,14 +71,14 @@ DOORKEEPER_APP_URL="http://localhost:3000"
 
 作成後、Application IDとSecretを`.env`に設定する。
 
+```env
+DOORKEEPER_APP_ID="取得したApplication ID"
+DOORKEEPER_APP_SECRET="取得したSecret"
+```
 
-## 3. サーバー起動
+## 3. クライアント(doorkeeper-client)側のアプリサーバーを起動
 
 ```bash
-# Bootcamp
-bin/rails s
-
-# クライアント
 bin/rails s -p 3001
 ```
 
