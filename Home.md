@@ -1,5 +1,6 @@
 ## bootcamp独自の機能・事情について
 
+- [[bin setup 後に出る db schema.rb 、package‐lock.json の差分について]]
 - [[Rake Taskの実装方法]]
 - [[通知機能]]
 - [[gemを使った通知機能]]
