@@ -8,7 +8,7 @@
 1. [QueryObjectパターンとは](#queryobjectパターンとは)
 2. [いつ使うべきか・使わないべきか](#いつ使うべきか使わないべきか)
 3. [なぜQueryObjectパターンを使うのか](#なぜqueryobjectパターンを使うのか)
-4. [rails-patternsクエムの基本的な使い方](#rails-patterns-gemの基本的な使い方)
+4. [rails-patterns gemの基本的な使い方](#rails-patterns-gemの基本的な使い方)
 5. [実装例](#実装例)
 6. [テストの書き方](#テストの書き方)
 7. [ベストプラクティス](#ベストプラクティス)
